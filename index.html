@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CADEngBench: It Looks Like CAD, but Does It Work?</title>
+<meta name="description" content="CADEngBench (AAAI 2027) tests whether AI-generated CAD works: parametric design, functional editing, FEA and assembly, across eight models.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CADEngBench: It Looks Like CAD, but Does It Work?">
+<meta property="og:description" content="Evaluating Parametric Design, Assembly Reasoning, and Physics Simulation. AAAI 2027.">
+<meta property="og:url" content="https://cadengbench.github.io/">
+<meta property="og:image" content="https://cadengbench.github.io/img/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="CADEngBench: It Looks Like CAD, but Does It Work? Evaluating Parametric Design, Assembly Reasoning, and Physics Simulation">
+<meta name="citation_author" content="Singh, Harmanjot">
+<meta name="citation_author" content="Dubey, Abhra">
+<meta name="citation_author" content="Amador Herrera, Jorge Alejandro">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2608.09296">
+<link rel="canonical" href="https://cadengbench.github.io/">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <p class="venue">AAAI 2027</p>
+  <h1>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="img/logo.svg">
+      <img src="img/logo_animated.svg" alt="CADEngBench: It Looks Like CAD, but Does It Work?">
+    </picture>
+    <span>Evaluating Parametric Design, Assembly Reasoning, and Physics Simulation</span>
+  </h1>
+  <p class="authors">
+    <a href="https://harmanjot.in/">Harmanjot Singh</a>
+    <span>Abhra Dubey</span>
+    <span>Jorge Alejandro Amador Herrera<sup title="Corresponding author">*</sup></span>
+  </p>
+  <p class="affiliation">
+    <img src="img/mbzuai.png" alt="Mohamed bin Zayed University of Artificial Intelligence" width="545" height="183">
+    <span>MBZUAI, Abu Dhabi, UAE</span>
+  </p>
+  <p class="note"><sup>*</sup>Corresponding author</p>
+  <nav class="buttons" aria-label="Paper links">
+    <a href="https://arxiv.org/pdf/2608.09296">Paper</a>
+    <a href="https://arxiv.org/abs/2608.09296">arXiv</a>
+    <a href="https://github.com/coderjs-lab/cadengbench">Code</a>
+    <a href="https://huggingface.co/datasets/harmanjs/CADEngBench">Dataset</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+
+<main>
+<figure class="wide">
+  <a href="img/overview.png"><img src="img/overview.png" width="2000" height="954" alt="Overview of the two tracks. CADEngBench-P goes from an engineering brief to a generated program, requirement checks, parameter changes, edits and FEA. CADEngBench-A goes from two bodies to a ranked joint prediction, grounding and motion checks."></a>
+  <figcaption><b>CADEngBench-P</b> builds, varies, edits and simulates parametric parts. <b>CADEngBench-A</b> grounds joints in exact faces and edges, then checks the motion.</figcaption>
+</figure>
+
+<section class="text">
+  <h2>Abstract</h2>
+  <p>A CAD model is not engineering-grade merely because it looks correct. It must satisfy design requirements, respond predictably to parameter changes, support controlled edits, match a reference structural response under a declared analysis, and connect to other parts through valid joints. We present CADEngBench, a two-track benchmark for these capabilities. CADEngBench-P evaluates 300 parametric parts, each used for one zero-to-CAD task and one functional-editing task (600 tasks in total), through boundary-representation (B-Rep) validity, engineering and DFM checks, parameter-family perturbations, functional editing, and matched linear-static FEA in CalculiX. CADEngBench-A evaluates 150 body pairs (120 held-out test pairs) through ranked joint retrieval, exact face-and-edge grounding, joint-frame prediction, and kinematic verification. Across eight multimodal, code-capable models, editing supplied CAD is substantially easier than generating it, while complex edits and matched FEA remain difficult. Assembly predictions often locate the relevant region but fail to recover the recorded joint or mating entities. These results show that CAD evaluation must test engineering behavior rather than appearance alone.</p>
+</section>
+
+<section>
+  <h2>Where generated parts fail</h2>
+  <p class="lead">Every check runs the CAD. There is no LLM judge. These are real model outputs, each failing a different layer.</p>
+  <div class="examples">
+    <figure>
+      <img src="img/example-l0-task.png" width="726" height="726" alt="Threaded screw-like target part" loading="lazy">
+      <figcaption><b>L0: does it run?</b> The program crashes in the CAD kernel, so there is no part to test. The target is shown. <i>Kimi K2.5</i></figcaption>
+    </figure>
+    <figure>
+      <img src="img/example-l1-llama.png" width="558" height="558" alt="Flat plate with too few holes" loading="lazy">
+      <figcaption><b>L1: does it meet the brief?</b> The solid is valid, but only 1 of the 6 required cylindrical openings exists. <i>Llama 4 Maverick</i></figcaption>
+    </figure>
+    <figure>
+      <img src="img/example-l2z-gemini.png" width="488" height="488" alt="Tapered cup" loading="lazy">
+      <figcaption><b>L2-Z: do parameters work?</b> Six values of the chamfer parameter give the same geometry. It controls nothing. <i>Gemini 3 Flash</i></figcaption>
+    </figure>
+    <figure>
+      <img src="img/example-l3-gemini.png" width="486" height="486" alt="Hexagonal fitting" loading="lazy">
+      <figcaption><b>L3: does the physics match?</b> FEA solves, but the part carries only about 61% of the reference stress. <i>Gemini 3 Flash</i></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <h2>Physics across the design family</h2>
+  <p class="lead">A part can pass at its default size and still be wrong. FEA therefore runs at several parameter values, and one failure fails the family.</p>
+  <figure class="wide">
+    <a href="img/flange-fea-example.png"><img src="img/flange-fea-example.png" width="2000" height="416" loading="lazy" alt="A generated flange whose cone and bolt circle are wrongly tied to the flange radius, with stress and displacement compared against the reference at seven radii."></a>
+    <figcaption>This program wrongly ties the cone and bolt circle to the flange radius. It passes at the default radius. At the smallest radius, stress is 3.43&nbsp;MPa against a reference of 1.15&nbsp;MPa.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Assembly: from faces to motion</h2>
+  <p class="lead">Given two bodies, the model must pick the exact mating faces or edges, name the joint and place its frame. The joint then has to move correctly in PyBullet.</p>
+  <div class="joints">
+    <figure><img src="img/joint-rigid.png" alt="" loading="lazy"><figcaption>Rigid</figcaption></figure>
+    <figure><img src="img/joint-revolute.png" alt="" loading="lazy"><figcaption>Revolute</figcaption></figure>
+    <figure><img src="img/joint-slider.png" alt="" loading="lazy"><figcaption>Slider</figcaption></figure>
+    <figure><img src="img/joint-cylindrical.png" alt="" loading="lazy"><figcaption>Cylindrical</figcaption></figure>
+    <figure><img src="img/joint-pin-slot.png" alt="" loading="lazy"><figcaption>Pin-slot</figcaption></figure>
+    <figure><img src="img/joint-planar.png" alt="" loading="lazy"><figcaption>Planar</figcaption></figure>
+    <figure><img src="img/joint-ball.png" alt="" loading="lazy"><figcaption>Ball</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <div class="findings">
+    <figure>
+      <img src="img/edit-vs-generation.png" width="993" height="666" loading="lazy" alt="Pass rates for generation and editing for eight models. Editing is higher for every model.">
+      <figcaption><b>Editing is easier than generating.</b> 1,071 item&ndash;model pairs pass only the edit; 231 pass only generation. Rates here use items that can be scored for both tasks.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/edit-structure.png" width="993" height="550" loading="lazy" alt="Edit pass rates by construction history: 99.6 percent for a single added body, 40 to 46 percent for the rest.">
+      <figcaption><b>Complex edits break.</b> Adding one separate body passes 247 of 248 times. Edits with joins, cuts or several bodies pass 40&ndash;46%.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/l3-outcomes.png" width="993" height="529" loading="lazy" alt="Outcomes of 1,809 FEA attempts. 593 pass.">
+      <figcaption><b>FEA fails around the solver, not in it.</b> CalculiX fails in 5 of 1,809 attempts; only 593 match the reference.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/joint-families.png" width="993" height="583" loading="lazy" alt="Typed at 3 retrieval by joint family, from revolute at 59.9 percent to pin-slot at 0.">
+      <figcaption><b>Right faces, wrong joint.</b> Models rank the correct faces or edges first in 542 of 960 requests, but only 143 also name the joint type.</figcaption>
+    </figure>
+  </div>
+
+  <div class="scroll"><table>
+    <caption>CADEngBench-P: pass rates (%)</caption>
+    <thead><tr><th>Model</th><th>L0<small>runs</small></th><th>L1<small>requirements</small></th><th>L2-Z<small>parameters</small></th><th>Cumulative<small>L0&ndash;L2-Z</small></th><th>L2-E<small>edits</small></th><th>L3<small>FEA family</small></th></tr></thead>
+    <tbody>
+<tr><th>GPT-5.2</th><td>41.3</td><td>22.0</td><td>30.7</td><td>18.3</td><td>70.3</td><td>11.0</td></tr>
+<tr><th>Claude 4.5</th><td><b>58.0</b></td><td>28.3</td><td><b>40.0</b></td><td>24.0</td><td>66.7</td><td><b>18.3</b></td></tr>
+<tr><th>Gemini 3 Flash</th><td>52.7</td><td><b>30.0</b></td><td>38.3</td><td><b>25.3</b></td><td><b>72.3</b></td><td><b>18.3</b></td></tr>
+<tr><th>GLM-4.6V</th><td>47.3</td><td>13.3</td><td>29.3</td><td>11.0</td><td>59.3</td><td>11.0</td></tr>
+<tr><th>Kimi K2.5</th><td>53.3</td><td>24.3</td><td>39.3</td><td>22.0</td><td>67.0</td><td>17.1</td></tr>
+<tr><th>Mistral 3.5</th><td>29.3</td><td>8.3</td><td>16.3</td><td>5.7</td><td>68.3</td><td>7.9</td></tr>
+<tr><th>Llama 4 Maverick</th><td>48.0</td><td>12.7</td><td>32.7</td><td>11.7</td><td>60.7</td><td>11.6</td></tr>
+<tr><th>Qwen3.5-35B</th><td>13.3</td><td>5.0</td><td>6.3</td><td>3.3</td><td>61.7</td><td>4.9</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <caption>CADEngBench-A: 120 test pairs (%, MRR from 0 to 1)</caption>
+    <thead><tr><th>Model</th><th>Entity@1<small>faces or edges</small></th><th>Typed@1<small>plus joint type</small></th><th>Typed@3<small>in top three</small></th><th>MRR<small>ranking</small></th><th>A2<small>with motion</small></th></tr></thead>
+    <tbody>
+<tr><th>GPT-5.2</th><td>61.7</td><td>12.5</td><td>30.0</td><td>.197</td><td>11.7</td></tr>
+<tr><th>Claude 4.5</th><td>57.5</td><td>14.2</td><td>32.5</td><td>.221</td><td>12.5</td></tr>
+<tr><th>Gemini 3 Flash</th><td><b>62.5</b></td><td><b>23.3</b></td><td><b>41.7</b></td><td><b>.310</b></td><td><b>15.8</b></td></tr>
+<tr><th>GLM-4.6V</th><td>50.0</td><td>10.0</td><td>27.5</td><td>.174</td><td>8.3</td></tr>
+<tr><th>Kimi K2.5</th><td>56.7</td><td>15.0</td><td>32.5</td><td>.228</td><td>7.5</td></tr>
+<tr><th>Mistral 3.5</th><td>52.5</td><td>15.8</td><td>25.8</td><td>.200</td><td>14.2</td></tr>
+<tr><th>Llama 4 Maverick</th><td>55.8</td><td>14.2</td><td>26.7</td><td>.192</td><td>10.8</td></tr>
+<tr><th>Qwen3.5-35B</th><td>55.0</td><td>14.2</td><td>24.2</td><td>.190</td><td>10.8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="foot">L3 covers the 164 parts eligible for FEA. Confidence intervals are in the paper.</p>
+</section>
+
+<section class="text">
+  <h2>Dataset</h2>
+  <ul>
+    <li><a href="https://huggingface.co/datasets/harmanjs/CADEngBench">CADEngBench</a>: 159 parts derived from BenchCAD. Open, CC BY 4.0.</li>
+    <li><a href="https://huggingface.co/datasets/harmanjs/CADEngBench-Fusion">CADEngBench-Fusion</a>: 141 parts and all 150 assembly pairs derived from the Fusion 360 Gallery. Non-commercial research use; accept the terms to download.</li>
+  </ul>
+  <p>Both include model outputs, scores and evaluation labels. Please do not train on them.</p>
+</section>
+
+<section class="text" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" id="copy">Copy</button>
+<pre id="bib">@inproceedings{singh2027cadengbench,
+  title     = {{CADEngBench}: It Looks Like {CAD}, but Does It Work?
+               Evaluating Parametric Design, Assembly Reasoning,
+               and Physics Simulation},
+  author    = {Singh, Harmanjot and Dubey, Abhra and
+               Amador Herrera, Jorge Alejandro},
+  booktitle = {Proceedings of the AAAI Conference on
+               Artificial Intelligence},
+  year      = {2027}
+}</pre>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Part data derived from <a href="https://github.com/BenchCAD/BenchCAD-main">BenchCAD</a> and the <a href="https://github.com/AutodeskAILab/Fusion360GalleryDataset">Fusion 360 Gallery Dataset</a>.</p>
+</footer>
+
+<script>
+document.getElementById("copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(document.getElementById("bib").textContent); b.textContent = "Copied"; }
+  catch { b.textContent = "Press Ctrl+C"; getSelection().selectAllChildren(document.getElementById("bib")); }
+  setTimeout(() => b.textContent = "Copy", 1800);
+});
+</script>
+</body>
+</html>
