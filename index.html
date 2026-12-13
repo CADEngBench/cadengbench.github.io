@@ -23,11 +23,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","orbit":"./vendor/OrbitControls.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
 </head>
 <body>
 
 <header>
-  <p class="venue">AAAI 2027</p>
+  <p class="venue">AAAI 2027 Main Technical Track</p>
   <h1>
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="img/logo.svg">
@@ -46,11 +48,10 @@
   </p>
   <p class="note"><sup>*</sup>Corresponding author</p>
   <nav class="buttons" aria-label="Paper links">
-    <a href="https://arxiv.org/pdf/2608.09296">Paper</a>
-    <a href="https://arxiv.org/abs/2608.09296">arXiv</a>
-    <a href="https://github.com/coderjs-lab/cadengbench">Code</a>
-    <a href="https://huggingface.co/datasets/harmanjs/CADEngBench">Dataset</a>
-    <a href="#bibtex">BibTeX</a>
+    <a href="https://arxiv.org/abs/2608.09296"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</a>
+    <a href="https://github.com/coderjs-lab/cadengbench"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</a>
+    <a href="https://huggingface.co/datasets/harmanjs/CADEngBench"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg>Dataset</a>
+    <a href="#bibtex"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M9.2 5C5.6 6.5 3 9.700 3 13.600 3 16.700 4.900 19 7.500 19c2.200 0 3.900-1.700 3.900-3.900 0-2.200-1.500-3.800-3.600-3.800-.4 0-.9.1-1 .1.400-1.900 1.900-3.800 3.900-4.900L9.200 5zm10 0C15.600 6.500 13 9.700 13 13.600c0 3.100 1.900 5.400 4.500 5.400 2.200 0 3.900-1.700 3.900-3.900 0-2.200-1.500-3.800-3.600-3.800-.4 0-.9.1-1 .1.400-1.900 1.900-3.800 3.900-4.900L19.200 5z"/></svg>BibTeX</a>
   </nav>
 </header>
 
@@ -65,9 +66,53 @@
   <p>A CAD model is not engineering-grade merely because it looks correct. It must satisfy design requirements, respond predictably to parameter changes, support controlled edits, match a reference structural response under a declared analysis, and connect to other parts through valid joints. We present CADEngBench, a two-track benchmark for these capabilities. CADEngBench-P evaluates 300 parametric parts, each used for one zero-to-CAD task and one functional-editing task (600 tasks in total), through boundary-representation (B-Rep) validity, engineering and DFM checks, parameter-family perturbations, functional editing, and matched linear-static FEA in CalculiX. CADEngBench-A evaluates 150 body pairs (120 held-out test pairs) through ranked joint retrieval, exact face-and-edge grounding, joint-frame prediction, and kinematic verification. Across eight multimodal, code-capable models, editing supplied CAD is substantially easier than generating it, while complex edits and matched FEA remain difficult. Assembly predictions often locate the relevant region but fail to recover the recorded joint or mating entities. These results show that CAD evaluation must test engineering behavior rather than appearance alone.</p>
 </section>
 
+<section id="physics">
+  <h2>Passes at one size, fails at another</h2>
+  <p class="lead">Gemini 3 Flash wrote the part on the right. Changing the flange radius should not change the cone. Move the slider and see.</p>
+  <div class="demo">
+    <div class="stage duo">
+      <canvas id="nozzle" aria-label="Reference and generated spray nozzle in 3D"></canvas>
+      <span class="tag l">Reference</span><span class="tag r">Generated</span>
+      <span class="wait">Loading 3D view</span><span class="hint">Drag to rotate</span>
+    </div>
+    <p class="foot cage">Orange marks where the cone should be.</p>
+    <div class="control">
+      <label for="radius">Flange radius <output id="rval" for="radius">33.6 mm</output></label>
+      <input id="radius" type="range" min="0" max="6" step="1" value="3">
+      <div class="ends"><span>28.5</span><span>default 33.6</span><span>38.6</span></div>
+    </div>
+    <div class="readout" aria-live="polite">
+      <div><small>Reference stress</small><strong id="sref"></strong></div>
+      <div><small>Generated stress</small><strong id="sgen"></strong></div>
+      <div id="verdict"><small>FEA verdict</small><strong id="vtext"></strong></div>
+    </div>
+    <p class="foot" id="vnote"></p>
+  </div>
+</section>
+
+<section id="parts">
+  <h2>Explore the parts</h2>
+  <p class="lead">Twelve of the 300 benchmark parts, with how each model did on them.</p>
+  <div class="explore">
+    <div class="stage"><img id="poster" alt=""><canvas id="part" aria-label="Selected benchmark part in 3D"></canvas><span class="hint">Drag to rotate</span></div>
+    <div class="info">
+      <h3 id="pname"></h3>
+      <p id="pmeta"></p>
+      <table class="matrix"><thead><tr><th>Model</th><th>L0</th><th>L1</th><th>L2-Z</th><th>L2-E</th></tr></thead><tbody id="pres"></tbody></table>
+    </div>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  <dl class="key">
+    <div><dt>L0</dt><dd>runs and makes a valid solid</dd></div>
+    <div><dt>L1</dt><dd>meets the engineering brief</dd></div>
+    <div><dt>L2-Z</dt><dd>its parameters work</dd></div>
+    <div><dt>L2-E</dt><dd>an edit changes only what it should</dd></div>
+    <div><dt>&ndash;</dt><dd>not reached</dd></div>
+  </dl>
+</section>
+
 <section>
-  <h2>Where generated parts fail</h2>
-  <p class="lead">Every check runs the CAD. There is no LLM judge. These are real model outputs, each failing a different layer.</p>
+  <h2>What failure looks like</h2>
   <div class="examples">
     <figure>
       <img src="img/example-l0-task.png" width="726" height="726" alt="Threaded screw-like target part" loading="lazy">
@@ -89,35 +134,46 @@
 </section>
 
 <section>
-  <h2>Physics across the design family</h2>
-  <p class="lead">A part can pass at its default size and still be wrong. FEA therefore runs at several parameter values, and one failure fails the family.</p>
-  <figure class="wide">
-    <a href="img/flange-fea-example.png"><img src="img/flange-fea-example.png" width="2000" height="416" loading="lazy" alt="A generated flange whose cone and bolt circle are wrongly tied to the flange radius, with stress and displacement compared against the reference at seven radii."></a>
-    <figcaption>This program wrongly ties the cone and bolt circle to the flange radius. It passes at the default radius. At the smallest radius, stress is 3.43&nbsp;MPa against a reference of 1.15&nbsp;MPa.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Assembly: from faces to motion</h2>
-  <p class="lead">Given two bodies, the model must pick the exact mating faces or edges, name the joint and place its frame. The joint then has to move correctly in PyBullet.</p>
+  <h2>Assembly: name the joint</h2>
+  <p class="lead">Given two bodies, a model must pick the exact mating faces or edges, name the joint and make it move. Bars show how often the right answer is in its top three, averaged over eight models.</p>
   <div class="joints">
-    <figure><img src="img/joint-rigid.png" alt="" loading="lazy"><figcaption>Rigid</figcaption></figure>
-    <figure><img src="img/joint-revolute.png" alt="" loading="lazy"><figcaption>Revolute</figcaption></figure>
-    <figure><img src="img/joint-slider.png" alt="" loading="lazy"><figcaption>Slider</figcaption></figure>
-    <figure><img src="img/joint-cylindrical.png" alt="" loading="lazy"><figcaption>Cylindrical</figcaption></figure>
-    <figure><img src="img/joint-pin-slot.png" alt="" loading="lazy"><figcaption>Pin-slot</figcaption></figure>
-    <figure><img src="img/joint-planar.png" alt="" loading="lazy"><figcaption>Planar</figcaption></figure>
-    <figure><img src="img/joint-ball.png" alt="" loading="lazy"><figcaption>Ball</figcaption></figure>
+    <figure><img src="img/joint-revolute.png" alt="" loading="lazy"><figcaption>Revolute<span class="bar"><i style="width:59.9%"></i></span><b>59.9%</b></figcaption></figure>
+    <figure><img src="img/joint-cylindrical.png" alt="" loading="lazy"><figcaption>Cylindrical<span class="bar"><i style="width:49.4%"></i></span><b>49.4%</b></figcaption></figure>
+    <figure><img src="img/joint-ball.png" alt="" loading="lazy"><figcaption>Ball<span class="bar"><i style="width:27.5%"></i></span><b>27.5%</b></figcaption></figure>
+    <figure><img src="img/joint-rigid.png" alt="" loading="lazy"><figcaption>Rigid<span class="bar"><i style="width:22.7%"></i></span><b>22.7%</b></figcaption></figure>
+    <figure><img src="img/joint-slider.png" alt="" loading="lazy"><figcaption>Slider<span class="bar"><i style="width:14.7%"></i></span><b>14.7%</b></figcaption></figure>
+    <figure><img src="img/joint-planar.png" alt="" loading="lazy"><figcaption>Planar<span class="bar"><i style="width:10.0%"></i></span><b>10.0%</b></figcaption></figure>
+    <figure><img src="img/joint-pin-slot.png" alt="" loading="lazy"><figcaption>Pin-slot<span class="bar"><i style="width:0.0%"></i></span><b>0.0%</b></figcaption></figure>
   </div>
 </section>
 
-<section>
+<section id="results">
   <h2>Results</h2>
+  <div class="picker" id="picker"></div>
+  <p class="lead" id="mtext"></p>
+  <div class="chart" id="chart"></div>
+  <p class="foot">Lines show 95% confidence intervals. Parts: 300 (L3: 164). Assemblies: 120 test pairs.</p>
+  <details><summary>Show all numbers</summary>
+    <h3>CADEngBench-P (%)</h3><div class="scroll"><table><thead><tr><th>Model</th><th>L0</th><th>L1</th><th>L2-Z</th><th>Cumulative</th><th>L2-E</th><th>L3</th></tr></thead><tbody><tr><th>GPT-5.2</th><td>41.3</td><td>22.0</td><td>30.7</td><td>18.3</td><td>70.3</td><td>11.0</td></tr>
+<tr><th>Claude 4.5</th><td><b>58.0</b></td><td>28.3</td><td><b>40.0</b></td><td>24.0</td><td>66.7</td><td><b>18.3</b></td></tr>
+<tr><th>Gemini 3 Flash</th><td>52.7</td><td><b>30.0</b></td><td>38.3</td><td><b>25.3</b></td><td><b>72.3</b></td><td><b>18.3</b></td></tr>
+<tr><th>GLM-4.6V</th><td>47.3</td><td>13.3</td><td>29.3</td><td>11.0</td><td>59.3</td><td>11.0</td></tr>
+<tr><th>Kimi K2.5</th><td>53.3</td><td>24.3</td><td>39.3</td><td>22.0</td><td>67.0</td><td>17.1</td></tr>
+<tr><th>Mistral 3.5</th><td>29.3</td><td>8.3</td><td>16.3</td><td>5.7</td><td>68.3</td><td>7.9</td></tr>
+<tr><th>Llama 4 Maverick</th><td>48.0</td><td>12.7</td><td>32.7</td><td>11.7</td><td>60.7</td><td>11.6</td></tr>
+<tr><th>Qwen3.5-35B</th><td>13.3</td><td>5.0</td><td>6.3</td><td>3.3</td><td>61.7</td><td>4.9</td></tr>
+</tbody></table></div>
+    <h3>CADEngBench-A (%, MRR from 0 to 1)</h3><div class="scroll"><table><thead><tr><th>Model</th><th>Entity@1</th><th>Typed@1</th><th>Typed@3</th><th>MRR</th><th>A2</th></tr></thead><tbody><tr><th>GPT-5.2</th><td>61.7</td><td>12.5</td><td>30.0</td><td>.197</td><td>11.7</td></tr>
+<tr><th>Claude 4.5</th><td>57.5</td><td>14.2</td><td>32.5</td><td>.221</td><td>12.5</td></tr>
+<tr><th>Gemini 3 Flash</th><td><b>62.5</b></td><td><b>23.3</b></td><td><b>41.7</b></td><td><b>.310</b></td><td><b>15.8</b></td></tr>
+<tr><th>GLM-4.6V</th><td>50.0</td><td>10.0</td><td>27.5</td><td>.174</td><td>8.3</td></tr>
+<tr><th>Kimi K2.5</th><td>56.7</td><td>15.0</td><td>32.5</td><td>.228</td><td>7.5</td></tr>
+<tr><th>Mistral 3.5</th><td>52.5</td><td>15.8</td><td>25.8</td><td>.200</td><td>14.2</td></tr>
+<tr><th>Llama 4 Maverick</th><td>55.8</td><td>14.2</td><td>26.7</td><td>.192</td><td>10.8</td></tr>
+<tr><th>Qwen3.5-35B</th><td>55.0</td><td>14.2</td><td>24.2</td><td>.190</td><td>10.8</td></tr>
+</tbody></table></div>
+  </details>
   <div class="findings">
-    <figure>
-      <img src="img/edit-vs-generation.png" width="993" height="666" loading="lazy" alt="Pass rates for generation and editing for eight models. Editing is higher for every model.">
-      <figcaption><b>Editing is easier than generating.</b> 1,071 item&ndash;model pairs pass only the edit; 231 pass only generation. Rates here use items that can be scored for both tasks.</figcaption>
-    </figure>
     <figure>
       <img src="img/edit-structure.png" width="993" height="550" loading="lazy" alt="Edit pass rates by construction history: 99.6 percent for a single added body, 40 to 46 percent for the rest.">
       <figcaption><b>Complex edits break.</b> Adding one separate body passes 247 of 248 times. Edits with joins, cuts or several bodies pass 40&ndash;46%.</figcaption>
@@ -126,50 +182,21 @@
       <img src="img/l3-outcomes.png" width="993" height="529" loading="lazy" alt="Outcomes of 1,809 FEA attempts. 593 pass.">
       <figcaption><b>FEA fails around the solver, not in it.</b> CalculiX fails in 5 of 1,809 attempts; only 593 match the reference.</figcaption>
     </figure>
-    <figure>
-      <img src="img/joint-families.png" width="993" height="583" loading="lazy" alt="Typed at 3 retrieval by joint family, from revolute at 59.9 percent to pin-slot at 0.">
-      <figcaption><b>Right faces, wrong joint.</b> Models rank the correct faces or edges first in 542 of 960 requests, but only 143 also name the joint type.</figcaption>
-    </figure>
   </div>
-
-  <div class="scroll"><table>
-    <caption>CADEngBench-P: pass rates (%)</caption>
-    <thead><tr><th>Model</th><th>L0<small>runs</small></th><th>L1<small>requirements</small></th><th>L2-Z<small>parameters</small></th><th>Cumulative<small>L0&ndash;L2-Z</small></th><th>L2-E<small>edits</small></th><th>L3<small>FEA family</small></th></tr></thead>
-    <tbody>
-<tr><th>GPT-5.2</th><td>41.3</td><td>22.0</td><td>30.7</td><td>18.3</td><td>70.3</td><td>11.0</td></tr>
-<tr><th>Claude 4.5</th><td><b>58.0</b></td><td>28.3</td><td><b>40.0</b></td><td>24.0</td><td>66.7</td><td><b>18.3</b></td></tr>
-<tr><th>Gemini 3 Flash</th><td>52.7</td><td><b>30.0</b></td><td>38.3</td><td><b>25.3</b></td><td><b>72.3</b></td><td><b>18.3</b></td></tr>
-<tr><th>GLM-4.6V</th><td>47.3</td><td>13.3</td><td>29.3</td><td>11.0</td><td>59.3</td><td>11.0</td></tr>
-<tr><th>Kimi K2.5</th><td>53.3</td><td>24.3</td><td>39.3</td><td>22.0</td><td>67.0</td><td>17.1</td></tr>
-<tr><th>Mistral 3.5</th><td>29.3</td><td>8.3</td><td>16.3</td><td>5.7</td><td>68.3</td><td>7.9</td></tr>
-<tr><th>Llama 4 Maverick</th><td>48.0</td><td>12.7</td><td>32.7</td><td>11.7</td><td>60.7</td><td>11.6</td></tr>
-<tr><th>Qwen3.5-35B</th><td>13.3</td><td>5.0</td><td>6.3</td><td>3.3</td><td>61.7</td><td>4.9</td></tr>
-    </tbody>
-  </table></div>
-  <div class="scroll"><table>
-    <caption>CADEngBench-A: 120 test pairs (%, MRR from 0 to 1)</caption>
-    <thead><tr><th>Model</th><th>Entity@1<small>faces or edges</small></th><th>Typed@1<small>plus joint type</small></th><th>Typed@3<small>in top three</small></th><th>MRR<small>ranking</small></th><th>A2<small>with motion</small></th></tr></thead>
-    <tbody>
-<tr><th>GPT-5.2</th><td>61.7</td><td>12.5</td><td>30.0</td><td>.197</td><td>11.7</td></tr>
-<tr><th>Claude 4.5</th><td>57.5</td><td>14.2</td><td>32.5</td><td>.221</td><td>12.5</td></tr>
-<tr><th>Gemini 3 Flash</th><td><b>62.5</b></td><td><b>23.3</b></td><td><b>41.7</b></td><td><b>.310</b></td><td><b>15.8</b></td></tr>
-<tr><th>GLM-4.6V</th><td>50.0</td><td>10.0</td><td>27.5</td><td>.174</td><td>8.3</td></tr>
-<tr><th>Kimi K2.5</th><td>56.7</td><td>15.0</td><td>32.5</td><td>.228</td><td>7.5</td></tr>
-<tr><th>Mistral 3.5</th><td>52.5</td><td>15.8</td><td>25.8</td><td>.200</td><td>14.2</td></tr>
-<tr><th>Llama 4 Maverick</th><td>55.8</td><td>14.2</td><td>26.7</td><td>.192</td><td>10.8</td></tr>
-<tr><th>Qwen3.5-35B</th><td>55.0</td><td>14.2</td><td>24.2</td><td>.190</td><td>10.8</td></tr>
-    </tbody>
-  </table></div>
-  <p class="foot">L3 covers the 164 parts eligible for FEA. Confidence intervals are in the paper.</p>
 </section>
 
-<section class="text">
+<section>
   <h2>Dataset</h2>
+  <figure class="wide">
+    <a href="img/dataset.png"><img src="img/dataset.png" width="2000" height="746" loading="lazy" alt="How the two tracks are built from BenchCAD and Fusion 360 sources: 300 parts with 600 tasks, and 150 body pairs across seven joint families."></a>
+  </figure>
+  <div class="text">
   <ul>
     <li><a href="https://huggingface.co/datasets/harmanjs/CADEngBench">CADEngBench</a>: 159 parts derived from BenchCAD. Open, CC BY 4.0.</li>
     <li><a href="https://huggingface.co/datasets/harmanjs/CADEngBench-Fusion">CADEngBench-Fusion</a>: 141 parts and all 150 assembly pairs derived from the Fusion 360 Gallery. Non-commercial research use; accept the terms to download.</li>
   </ul>
-  <p>Both include model outputs, scores and evaluation labels. Please do not train on them.</p>
+  <p>Both include evaluation labels. Please do not train on them.</p>
+  </div>
 </section>
 
 <section class="text" id="bibtex">
@@ -191,16 +218,11 @@
 </main>
 
 <footer>
-  <p>Part data derived from <a href="https://github.com/BenchCAD/BenchCAD-main">BenchCAD</a> and the <a href="https://github.com/AutodeskAILab/Fusion360GalleryDataset">Fusion 360 Gallery Dataset</a>.</p>
+  <p>The 3D parts on this page come from BenchCAD (CC BY 4.0). Part data derived from <a href="https://github.com/BenchCAD/BenchCAD-main">BenchCAD</a> and the <a href="https://github.com/AutodeskAILab/Fusion360GalleryDataset">Fusion 360 Gallery Dataset</a>.</p>
 </footer>
 
-<script>
-document.getElementById("copy").addEventListener("click", async e => {
-  const b = e.currentTarget;
-  try { await navigator.clipboard.writeText(document.getElementById("bib").textContent); b.textContent = "Copied"; }
-  catch { b.textContent = "Press Ctrl+C"; getSelection().selectAllChildren(document.getElementById("bib")); }
-  setTimeout(() => b.textContent = "Copy", 1800);
-});
-</script>
+<script type="application/json" id="data">{"models":["Gemini 3 Flash","Claude 4.5","Kimi K2.5","GPT-5.2","Llama 4","GLM-4.6V","Mistral 3.5","Qwen3.5"],"parts":[{"id":"000305","name":"Helical gear","level":"easy","size":[17.6,19.0,19.0],"res":[[1,1,1,1],[1,1,1,1],[0,-1,-1,1],[0,-1,-1,1],[1,0,0,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":14748,"s":1544,"t":27356}},{"id":"000384","name":"Impeller","level":"easy","size":[65.3,14.6,65.3],"res":[[1,0,0,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":1494,"s":946,"t":1414}},{"id":"000553","name":"Pipe elbow","level":"hard","size":[374.3,197.7,371.8],"res":[[0,-1,-1,0],[0,-1,-1,-1],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,-1],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0]],"m":{"v":7272,"s":2784,"t":8816}},{"id":"000497","name":"Spray nozzle","level":"hard","size":[78.8,67.1,67.1],"res":[[1,0,1,0],[0,-1,-1,-1],[1,0,0,0],[1,0,1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0]],"m":{"v":3464,"s":1528,"t":3860}},{"id":"000289","name":"Handwheel","level":"hard","size":[191.5,369.1,369.1],"res":[[0,-1,-1,0],[1,0,1,0],[1,0,1,0],[0,-1,-1,0],[1,0,1,0],[1,0,0,0],[1,0,0,0],[0,-1,-1,0]],"m":{"v":2070,"s":1130,"t":2066}},{"id":"000770","name":"Pipe tee","level":"hard","size":[205.7,319.1,389.9],"res":[[0,-1,-1,0],[1,0,1,-1],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0]],"m":{"v":4588,"s":2274,"t":4602}},{"id":"000727","name":"Ring gear","level":"hard","size":[109.7,109.7,32.8],"res":[[1,0,1,0],[1,0,1,0],[1,0,0,0],[1,0,1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0],[0,-1,-1,0]],"m":{"v":7188,"s":3172,"t":6220}},{"id":"000863","name":"Twist drill","level":"easy","size":[7.9,7.9,37.0],"res":[[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":2519,"s":382,"t":4366}},{"id":"000932","name":"Wing nut","level":"easy","size":[19.7,8.0,10.0],"res":[[0,-1,-1,1],[1,1,1,1],[0,-1,-1,1],[0,-1,-1,1],[1,0,1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":752,"s":364,"t":804}},{"id":"000505","name":"Slotted screw","level":"hard","size":[9.5,9.5,19.0],"res":[[0,-1,-1,1],[1,1,1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":6666,"s":3080,"t":7620}},{"id":"000220","name":"Eyebolt","level":"medium","size":[40.0,72.0,95.2],"res":[[0,-1,-1,1],[0,-1,-1,1],[0,-1,-1,1],[1,0,1,1],[0,-1,-1,0],[1,0,1,1],[0,-1,-1,1],[0,-1,-1,1]],"m":{"v":4837,"s":502,"t":8556}},{"id":"000829","name":"Threaded adapter","level":"hard","size":[27.7,67.1,24.7],"res":[[1,0,0,0],[1,0,0,0],[0,-1,-1,0],[0,-1,-1,0],[1,0,0,0],[1,0,0,0],[1,0,0,0],[0,-1,-1,0]],"m":{"v":2042,"s":1258,"t":1844}}],"order":["GPT-5.2","Claude 4.5","Gemini 3 Flash","GLM-4.6V","Kimi K2.5","Mistral 3.5","Llama 4 Maverick","Qwen3.5-35B"],"metrics":[{"key":"L0","v":[[41.3,35.0,47.0],[58.0,52.0,64.0],[52.7,47.0,59.0],[47.3,41.0,53.0],[53.3,47.0,59.0],[29.3,24.0,35.0],[48.0,42.0,54.0],[13.3,9.0,18.0]]},{"key":"L1","v":[[22.0,17.0,27.0],[28.3,23.0,34.0],[30.0,25.0,36.0],[13.3,9.0,18.0],[24.3,19.0,30.0],[8.3,5.0,12.0],[12.7,9.0,17.0],[5.0,2.0,8.0]]},{"key":"L2-Z","v":[[30.7,25.0,36.0],[40.0,34.0,46.0],[38.3,32.0,44.0],[29.3,24.0,35.0],[39.3,34.0,45.0],[16.3,12.0,21.0],[32.7,27.0,38.0],[6.3,3.0,10.0]]},{"key":"Cumulative","v":[[18.3,14.0,23.0],[24.0,19.0,29.0],[25.3,20.0,31.0],[11.0,7.0,15.0],[22.0,17.0,27.0],[5.7,3.0,9.0],[11.7,8.0,16.0],[3.3,1.0,6.0]]},{"key":"L2-E","v":[[70.3,65.0,75.0],[66.7,61.0,72.0],[72.3,67.0,78.0],[59.3,54.0,65.0],[67.0,61.0,72.0],[68.3,63.0,74.0],[60.7,55.0,66.0],[61.7,56.0,67.0]]},{"key":"L3","v":[[11.0,6.0,16.0],[18.3,12.0,25.0],[18.3,12.0,25.0],[11.0,6.0,16.0],[17.1,11.0,24.0],[7.9,4.0,13.0],[11.6,6.0,17.0],[4.9,1.0,9.0]]},{"key":"Entity@1","v":[[61.7,52.0,71.0],[57.5,48.0,67.0],[62.5,53.0,71.0],[50.0,40.0,60.0],[56.7,47.0,65.0],[52.5,43.0,62.0],[55.8,46.0,65.0],[55.0,45.0,65.0]]},{"key":"Typed@1","v":[[12.5,6.0,19.0],[14.2,7.0,21.0],[23.3,15.0,32.0],[10.0,5.0,16.0],[15.0,8.0,22.0],[15.8,9.0,23.0],[14.2,8.0,21.0],[14.2,8.0,21.0]]},{"key":"Typed@3","v":[[30.0,21.0,39.0],[32.5,24.0,42.0],[41.7,32.0,52.0],[27.5,19.0,37.0],[32.5,24.0,42.0],[25.8,17.0,35.0],[26.7,18.0,35.0],[24.2,16.0,32.0]]},{"key":"A2","v":[[11.7,6.0,18.0],[12.5,6.0,19.0],[15.8,10.0,23.0],[8.3,4.0,14.0],[7.5,3.0,13.0],[14.2,8.0,21.0],[10.8,5.0,17.0],[10.8,5.0,17.0]]}],"nozzle":[{"r":28.526,"s":[1.151,3.43],"u":[1.011,1.754],"ok":false,"ref":{"v":2420,"s":1042,"t":2776},"gen":{"v":1062,"s":364,"t":1388}},{"r":30.5396,"s":[1.149,1.464],"u":[1.007,1.142],"ok":true,"ref":{"v":3470,"s":1526,"t":3872},"gen":{"v":1062,"s":364,"t":1388}},{"r":32.5532,"s":[1.147,1.163],"u":[1.006,0.979],"ok":true,"ref":{"v":3464,"s":1528,"t":3860},"gen":{"v":1062,"s":368,"t":1388}},{"r":33.56,"s":[1.147,1.085],"u":[1.005,0.931],"ok":true,"ref":{"v":3464,"s":1528,"t":3860},"gen":{"v":1062,"s":368,"t":1388}},{"r":34.5668,"s":[1.148,1.031],"u":[1.005,0.896],"ok":true,"ref":{"v":3464,"s":1528,"t":3860},"gen":{"v":1068,"s":370,"t":1400}},{"r":36.5804,"s":[1.145,0.959],"u":[1.005,0.846],"ok":true,"ref":{"v":3464,"s":1532,"t":3860},"gen":{"v":1037,"s":374,"t":1340}},{"r":38.594,"s":[1.145,0.911],"u":[1.005,0.812],"ok":true,"ref":{"v":3464,"s":1532,"t":3860},"gen":{"v":1037,"s":374,"t":1340}}]}</script>
+<script src="app.js"></script>
+<script type="module" src="viewer.js"></script>
 </body>
 </html>
